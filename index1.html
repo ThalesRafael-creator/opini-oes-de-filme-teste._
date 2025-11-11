@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎬 Opinião de Filmes com Poster</title>
+
+    <style>
+        /* CSS Básico */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            color: #333;
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: #e50914; /* Cor mais cinematográfica, estilo Netflix */
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        main {
+            max-width: 900px;
+            margin: 20px auto;
+            padding: 0 20px;
+        }
+
+        h2 {
+            color: #e50914;
+            border-bottom: 2px solid #e50914;
+            padding-bottom: 5px;
+            margin-top: 30px;
+        }
+
+        /* Estilo do Formulário (Similar ao anterior) */
+        #form-opiniao {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        #form-opiniao div {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        input[type="text"],
+        input[type="url"], /* Novo campo */
+        input[type="number"],
+        textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box; 
+        }
+
+        button[type="submit"] {
+            background-color: #28a745;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s;
+        }
+
+        button[type="submit"]:hover {
+            background-color: #218838;
+        }
+
+        /* NOVO: Estilo do Card de Opinião com Flexbox */
+        .opiniao-card {
+            display: flex; /* Habilita layout flexível */
+            background: white;
+            border-left: 5px solid #e50914;
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 4px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+            gap: 15px; /* Espaçamento entre o poster e o conteúdo */
+        }
+
+        .poster-container {
+            flex-shrink: 0; /* Impede que o poster diminua */
+        }
+
+        .poster-container img {
+            width: 100px; /* Largura fixa para o poster */
+            height: auto;
+            border-radius: 4px;
+            box-shadow: 0 0 5px rgba(0, 0, 0, 0.2);
+            object-fit: cover; /* Garante que a imagem se ajuste bem */
+        }
+
+        .opiniao-conteudo {
+            flex-grow: 1; /* Permite que o conteúdo ocupe o espaço restante */
+        }
+
+        .opiniao-conteudo h3 {
+            margin-top: 0;
+            color: #e50914;
+        }
+
+        .nota {
+            font-weight: bold;
+            color: #ffc107; 
+            font-size: 1.1em;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .opiniao-texto {
+            white-space: pre-wrap; 
+        }
+
+        footer {
+            text-align: center;
+            padding: 10px;
+            background-color: #333;
+            color: white;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+    
+    <header>
+        <h1>🎥 Deixe Sua Opinião Sobre Filmes</h1>
+    </header>
+
+    <main>
+        <section id="adicionar-opiniao">
+            <h2>Compartilhe Seu Veredito</h2>
+            <form id="form-opiniao">
+                <div>
+                    <label for="titulo-filme">Título do Filme:</label>
+                    <input type="text" id="titulo-filme" name="titulo-filme" required>
+                </div>
+                
+                <div>
+                    <label for="poster-url">URL do Poster do Filme:</label>
+                    <input type="url" id="poster-url" name="poster-url" placeholder="https://exemplo.com/poster.jpg">
+                    <small> (Deixe em branco se não tiver)</small>
+                </div>
+
+                <div>
+                    <label for="nota">Sua Nota (1-5):</label>
+                    <input type="number" id="nota" name="nota" min="1" max="5" required>
+                </div>
+
+                <div>
+                    <label for="opiniao-texto">Sua Opinião Detalhada:</label>
+                    <textarea id="opiniao-texto" name="opiniao-texto" rows="4" required></textarea>
+                </div>
+
+                <button type="submit">Publicar Opinião</button>
+            </form>
+        </section>
+
+        <section id="lista-opinioes">
+            <h2>O que o Pessoal Está Achando?</h2>
+            <p id="mensagem-vazia">Nenhuma opinião publicada ainda. Seja o primeiro!</p>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 - Site de Opiniões Simples</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const form = document.getElementById('form-opiniao');
+            const listaOpinioes = document.getElementById('lista-opinioes');
+            const mensagemVazia = document.getElementById('mensagem-vazia');
+
+            form.addEventListener('submit', function(event) {
+                event.preventDefault();
+
+                // 1. Captura os valores, incluindo a nova URL do Poster
+                const tituloFilme = document.getElementById('titulo-filme').value;
+                const posterUrl = document.getElementById('poster-url').value; // NOVO
+                const nota = document.getElementById('nota').value;
+                const opiniaoTexto = document.getElementById('opiniao-texto').value;
+
+                // Função para gerar as "estrelas" (★)
+                function gerarEstrelas(num) {
+                    num = Math.min(5, Math.max(1, parseInt(num)));
+                    let estrelasCheias = '★'.repeat(num);
+                    let estrelasVazias = '☆'.repeat(5 - num);
+                    return estrelasCheias + estrelasVazias;
+                }
+                
+                // 2. Cria o HTML do Poster se a URL foi fornecida
+                let posterHTML = '';
+                if (posterUrl) {
+                    posterHTML = `
+                        <div class="poster-container">
+                            <img src="${posterUrl}" alt="Poster de ${tituloFilme}" onerror="this.src='https://via.placeholder.com/100x150?text=Poster+N/D'">
+                        </div>
+                    `;
+                }
+
+                // 3. Cria o Card da Opinião (agora com a seção de poster)
+                const novoCard = document.createElement('div');
+                novoCard.classList.add('opiniao-card');
+
+                novoCard.innerHTML = `
+                    ${posterHTML}
+                    <div class="opiniao-conteudo">
+                        <h3>${tituloFilme}</h3>
+                        <span class="nota">Nota: ${nota}/5 (${gerarEstrelas(nota)})</span>
+                        <p class="opiniao-texto">${opiniaoTexto}</p>
+                    </div>
+                `;
+
+                // Adiciona o card, limpa o formulário, e esconde a mensagem vazia
+                listaOpinioes.prepend(novoCard);
+                mensagemVazia.style.display = 'none';
+                form.reset();
+            });
+        });
+    </script>
+</body>
+</html>
